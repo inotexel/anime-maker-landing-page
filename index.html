@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/button.css">
 <link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/analytics.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body id="top">
@@ -57,14 +58,14 @@
 
 <main id="main">
 
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" id="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="chip">Beta v1.9.50 - Windows 10/11, 64-bit</p>
         <h1 id="hero-title" class="hero-title"><span class="w" style="--d:0">Turn</span> <span class="w" style="--d:1">anime</span> <span class="w" style="--d:2">episodes</span> <span class="w" style="--d:3">into</span> <span class="w" style="--d:4">a</span> <span class="w" style="--d:5">ready-to-edit</span> <span class="w" style="--d:6">recap.</span></h1>
         <p class="lead">Drop in the episodes, the voice-over and the script. Get a clip for every sentence, ready for Premiere.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://github.com/inotexel/anime-maker-landing-page/releases/download/v1.9.50/AnimeRecap_Setup_1.9.50_beta_2026-12-13_2310_2659da8.exe" download><span class="face"><span class="label">Download for Windows</span></span></a>
+          <a class="btn btn-primary" href="#download" data-download="https://github.com/inotexel/anime-maker-landing-page/releases/download/v1.9.50/AnimeRecap_Setup_1.9.50_beta_2026-12-13_2310_2659da8.exe"><span class="face"><span class="label">Download for Windows</span></span></a>
           <p class="mono meta">v1.9.50 - Windows 64-bit - 250.7 MiB</p>
         </div>
       </div>
@@ -376,7 +377,7 @@
           <p class="os-line"><svg class="g" aria-hidden="true"><use href="#i-check"/></svg><span>Windows 10/11, 64-bit</span></p>
           <p class="mono dl-meta">v1.9.50 - 250.7 MiB</p>
           <div>
-            <a class="btn btn-primary" href="https://github.com/inotexel/anime-maker-landing-page/releases/download/v1.9.50/AnimeRecap_Setup_1.9.50_beta_2026-12-13_2310_2659da8.exe" download><span class="face"><span class="label">Download for Windows</span></span></a>
+            <a class="btn btn-primary" href="#download" data-download="https://github.com/inotexel/anime-maker-landing-page/releases/download/v1.9.50/AnimeRecap_Setup_1.9.50_beta_2026-12-13_2310_2659da8.exe"><span class="face"><span class="label">Download for Windows</span></span></a>
           </div>
           <details class="disclose" id="checksum">
             <summary>Verify checksum (SHA-256)</summary>
@@ -421,6 +422,22 @@
   </section>
 
 </main>
+
+<dialog id="email-gate" class="gate" aria-labelledby="gate-title" aria-describedby="gate-lead">
+  <form class="gate-form" id="gate-form" method="dialog" novalidate>
+    <h2 id="gate-title" class="gate-title">Enter your email to download</h2>
+    <p id="gate-lead" class="gate-lead">We send product updates about Anime Recap Maker. No spam.</p>
+    <div class="gate-field">
+      <label for="gate-email">Email</label>
+      <input id="gate-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="gate-error" placeholder="you@company.com">
+      <p id="gate-error" class="gate-error" role="alert"></p>
+    </div>
+    <div class="gate-actions">
+      <button class="btn btn-soft" type="button" id="gate-cancel"><span class="face"><span class="label">Cancel</span></span></button>
+      <button class="btn btn-primary" type="submit" id="gate-submit"><span class="face"><span class="label">Continue to download</span></span></button>
+    </div>
+  </form>
+</dialog>
 
 <footer class="site-footer">
   <div class="wrap foot">

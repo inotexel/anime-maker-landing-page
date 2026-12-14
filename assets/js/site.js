@@ -1,6 +1,10 @@
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
+  var track = window.arAnalytics.track;
+
+  /* Section views for analytics */
+  window.arAnalytics.trackSections();
 
   /* Theme toggle */
   var toggle = document.getElementById('theme-toggle');
@@ -24,7 +28,9 @@
     paintToggle();
   }
   toggle.addEventListener('click', function () {
-    applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    track('theme_toggled', { theme: next });
   });
   paintToggle();
 
@@ -350,4 +356,74 @@
       copyTimer = setTimeout(function () { copied.textContent = ''; }, 1500);
     }).catch(function () {});
   });
+  /* Email gate: the installer only starts after a valid email */
+  const GATE_APP = 'AnimeRecap';
+  const GATE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx__-hAHHQlaR45myoH3aiaalpye0yVVVR6P9Ulio17tnbLQ48ccUpOGYlZ4m3ZNLwF/exec';
+  const GATE_VERSION = '1.9.50';
+  const GATE_KEY = 'animerecap-email';
+  const GATE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var gate = document.getElementById('email-gate');
+  var gateForm = document.getElementById('gate-form');
+  var gateInput = document.getElementById('gate-email');
+  var gateError = document.getElementById('gate-error');
+  var gateSubmit = document.getElementById('gate-submit');
+  var gateUrl = '';
+  var gateOpener = null;
+
+  function gateFail(msg) {
+    gateError.textContent = msg;
+    gateInput.setAttribute('aria-invalid', 'true');
+    gateInput.focus();
+    track('download_email_invalid');
+  }
+  async function gateSend(email) {
+    /* Apps Script sends no CORS headers: no-cors + text/plain avoids a blocked preflight. Failures never block the download. */
+    if (GATE_ENDPOINT.indexOf('<') === 0) return;
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 3000);
+    try {
+      await fetch(GATE_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ app: GATE_APP, email: email, version: GATE_VERSION }), signal: ctl.signal });
+    } catch (e) {}
+    clearTimeout(timer);
+  }
+  document.querySelectorAll('[data-download]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var sec = a.closest('section[id]');
+      track('download_clicked', { location: sec ? sec.id : 'header' });
+      gateUrl = a.getAttribute('data-download');
+      gateOpener = a;
+      gateError.textContent = '';
+      gateInput.removeAttribute('aria-invalid');
+      var saved = '';
+      try { saved = localStorage.getItem(GATE_KEY) || ''; } catch (err) {}
+      gateInput.value = saved;
+      gate.showModal();
+      gateInput.focus();
+    });
+  });
+  gateForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var email = gateInput.value.trim();
+    gateError.textContent = '';
+    gateInput.removeAttribute('aria-invalid');
+    if (!email) { gateFail('Email is required to download.'); return; }
+    if (!GATE_EMAIL_RE.test(email)) { gateFail('Enter a valid email address, like you@company.com.'); return; }
+    gateSubmit.disabled = true;
+    try { localStorage.setItem(GATE_KEY, email); } catch (err) {}
+    await gateSend(email);
+    track('download_started', { version: GATE_VERSION });
+    var dl = document.createElement('a');
+    dl.href = gateUrl;
+    dl.setAttribute('download', '');
+    document.body.appendChild(dl);
+    dl.click();
+    dl.remove();
+    gate.close();
+    gateSubmit.disabled = false;
+  });
+  document.getElementById('gate-cancel').addEventListener('click', function () { track('download_gate_dismissed'); gate.close(); });
+  /* Esc fires cancel; a successful download closes the dialog in code, which does not */
+  gate.addEventListener('cancel', function () { track('download_gate_dismissed'); });
+  gate.addEventListener('close', function () { if (gateOpener) gateOpener.focus(); });
 })();
