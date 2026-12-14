@@ -1,0 +1,25 @@
+/* Folded-corner button. Needs tokens.css. kinds: primary | soft | ghost | danger. Add .is-compact for 32px. */
+.btn { --fold: var(--fold-md); --shift: 0px; --ptr: 0; position: relative; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; font: 600 var(--fs-body)/1 var(--font-ui); letter-spacing: var(--tracking); border-radius: 11px; outline: none; }
+.btn.is-compact { --fold: var(--fold-sm); font-size: var(--fs-label); }
+.btn .face { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-6); border-radius: var(--radius-sm);
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+  transition: background-color var(--t-dur-fast) var(--ease-out-cubic), --fold var(--t-dur) var(--ease-out-cubic); }
+.btn.is-compact .face { height: 32px; padding: 0 var(--space-4); }
+.btn .label { transform: translateX(var(--shift)); transition: transform calc(var(--t-frame) * 2) var(--ease-out-cubic); }
+.btn .face::before { content: ""; position: absolute; left: 12px; top: 50%; width: 9px; height: 12px; margin-top: -6px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); opacity: var(--ptr); transform: translateX(calc(-8px * (1 - var(--ptr)))); transition: transform calc(var(--t-frame) * 2) var(--ease-out-cubic), opacity calc(var(--t-frame) * 2) var(--ease-out-cubic); }
+.btn .face::after { content: ""; position: absolute; top: 0; right: 0; width: var(--fold); height: var(--fold); clip-path: polygon(0 0, 0 100%, 100% 100%); background: var(--flap); transition: width calc(var(--t-frame) * 3) var(--ease-out-cubic), height calc(var(--t-frame) * 3) var(--ease-out-cubic); }
+.btn-primary { color: var(--color-accent-on); --flap: var(--color-accent-edge); } .btn-primary .face { background: var(--color-accent); }
+.btn-soft { color: var(--color-text); --flap: color-mix(in srgb, var(--color-text) 28%, transparent); } .btn-soft .face { background: var(--color-fill-soft); }
+.btn-danger { color: var(--color-error); --flap: color-mix(in srgb, var(--color-error) 45%, transparent); } .btn-danger .face { background: var(--color-error-soft); }
+.btn-ghost { color: var(--color-text); } .btn-ghost .face { background: transparent; border-radius: var(--radius-sm); clip-path: none; } .btn-ghost .face::after { display: none; }
+.btn:hover, .btn:focus-visible { --fold: var(--fold-hover); --shift: 10px; --ptr: 1; }
+.btn.is-compact:hover, .btn.is-compact:focus-visible { --fold: var(--fold-md); }
+.btn-primary:hover .face, .btn-primary:active .face { background: var(--color-accent-hover); }
+.btn-soft:hover .face, .btn-soft:active .face { background: color-mix(in srgb, var(--color-text) 20%, transparent); }
+.btn-ghost:hover .face { background: var(--color-hover); }
+.btn:active { --fold: var(--fold-press); --shift: 14px; }
+.btn:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 3px; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.btn.is-loading .face::before { opacity: 0; } .btn.is-loading { pointer-events: none; }
+@property --fold { syntax: "<length>"; inherits: true; initial-value: 12px; }
+@media (prefers-reduced-motion: reduce) { .btn * , .btn { transition: none !important; } }

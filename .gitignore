@@ -1,0 +1,6 @@
+design-preview/
+design-preview-v2/
+.vercel/
+node_modules/
+.DS_Store
+Thumbs.db

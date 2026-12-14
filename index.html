@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Drop in the episodes, the voice-over and the script. Get a clip for every narrated sentence, a Premiere XML, an MP4 and a grading page. Windows, beta.">
+<meta name="theme-color" content="#131110">
+<link rel="icon" href="assets/img/favicon.svg">
+<meta property="og:title" content="Anime Recap Maker - turn episodes into a ready-to-edit recap">
+<meta property="og:description" content="Drop in the episodes, the voice-over and the script. Get a clip for every narrated sentence, a Premiere XML, an MP4 and a grading page. Windows, beta.">
+<meta property="og:type" content="website">
+<title>Anime Recap Maker - turn episodes into a ready-to-edit recap</title>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var t = null;
+  try { t = localStorage.getItem('arm-theme'); } catch (e) {}
+  if (t !== 'dark' && t !== 'light') {
+    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  root.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/button.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body id="top">
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><span class="bg-blob bg-b1"></span><span class="bg-blob bg-b2"></span></div>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 10.6v.4"/></symbol>
+  <symbol id="i-idle" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-wrap">
+    <div class="header-row">
+      <a class="brand" href="#top" aria-label="Anime Recap Maker, back to top"><span class="fold-mark" aria-hidden="true"></span>Anime Recap Maker</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="#stages">Stages</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-end">
+        <button class="theme-toggle" id="theme-toggle" type="button">Ink</button>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="chip">Beta v1.9.50 - Windows 10/11, 64-bit</p>
+        <h1 id="hero-title" class="hero-title"><span class="w" style="--d:0">Turn</span> <span class="w" style="--d:1">anime</span> <span class="w" style="--d:2">episodes</span> <span class="w" style="--d:3">into</span> <span class="w" style="--d:4">a</span> <span class="w" style="--d:5">ready-to-edit</span> <span class="w" style="--d:6">recap.</span></h1>
+        <p class="lead">Drop in the episodes, the voice-over and the script. Get a clip for every sentence, ready for Premiere.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" type="button" disabled><span class="face"><span class="label">Release build coming soon</span></span></button>
+          <p class="mono meta">v1.9.50 - Windows 64-bit - 250.7 MiB</p>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="float">
+        <div class="window" id="window">
+          <div class="titlebar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="wtitle mono">Anime Recap Tool</span></div>
+          <div class="shot">
+            <img class="shot-dark" src="assets/img/18-run-running-dark.webp" width="1280" height="800" alt="Run page in the Ink dark theme. A recap is running and the stage list is visible.">
+            <img class="shot-light" src="assets/img/18-run-running-light.webp" width="1280" height="800" alt="Run page in the Paper light theme. A recap is running and the stage list is visible.">
+
+            <div class="hot-wrap" style="--x: 6%; --y: 46%;">
+              <button class="hot" type="button" aria-expanded="false" aria-controls="hot-stage"><span class="hot-pill">Stage 8 of 13 - Review every slot</span></button>
+              <p class="hot-pop" id="hot-stage" hidden>The vision model checks each clip against its slot.</p>
+            </div>
+            <div class="hot-wrap" style="--x: 52%; --y: 8%;">
+              <button class="hot" type="button" aria-expanded="false" aria-controls="hot-spend"><span class="hot-pill">Spend tracked against your cap</span></button>
+              <p class="hot-pop" id="hot-spend" hidden>API spend stops at the cap you set.</p>
+            </div>
+            <div class="hot-wrap" style="--x: 40%; --y: 84%;">
+              <button class="hot" type="button" aria-expanded="false" aria-controls="hot-resume"><span class="hot-pill">Resume keeps finished stages</span></button>
+              <p class="hot-pop" id="hot-resume" hidden>Resume picks up at the next unfinished stage.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec flow" id="flow" aria-labelledby="flow-title" data-reveal>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Pipeline</p>
+        <h2 id="flow-title">From three files to one recap</h2>
+        <p>Script, episodes and voice-over become one recap timeline.</p>
+      </div>
+      <div class="fl" id="fl">
+        <div class="fl-band" aria-hidden="true">
+          <div class="fl-src">
+            <div class="fl-mat" style="--n:0">
+              <div class="fl-h"><span>Script</span><span class="fl-tag">sample</span></div>
+              <div class="fl-lines"><i style="--w:92%;--i:0"></i><i style="--w:70%;--i:1"></i><i style="--w:84%;--i:2"></i><i style="--w:60%;--i:3"></i><i style="--w:78%;--i:4"></i><i style="--w:52%;--i:5"></i></div>
+            </div>
+            <div class="fl-mat" style="--n:1">
+              <div class="fl-h"><span>Voice-over</span><span class="fl-tag">illustrative</span></div>
+              <svg class="fl-wv" viewBox="0 0 240 40" preserveAspectRatio="none"><path pathLength="1" d="M2 17.0V23.0M6 5.8V34.2M10 2.8V37.2M14 7.9V32.1M18 12.7V27.3M22 16.8V23.2M26 11.7V28.3M30 9.7V30.3M34 12.6V27.4M38 1.8V38.2M42 2.2V37.8M46 7.5V32.5M50 12.8V27.2M54 6.2V33.8M58 7.7V32.3M62 16.5V23.5M66 15.1V24.9M70 8.2V31.8M74 3.0V37.0M78 6.3V33.7M82 12.7V27.3M86 3.0V37.0M90 2.8V37.2M94 9.7V30.3M98 10.9V29.1M102 15.6V24.4M106 13.2V26.8M110 12.2V27.8M114 9.6V30.4M118 0.3V39.7M122 3.5V36.5M126 11.2V28.8M130 9.1V30.9M134 4.1V35.9M138 7.2V32.8M142 16.4V23.6M146 14.8V25.2M150 8.4V31.6M154 5.0V35.0M158 10.1V29.9M162 8.8V31.2M166 1.4V38.6M170 4.0V36.0M174 12.3V27.7M178 8.7V31.3M182 14.2V25.8M186 14.6V25.4M190 14.4V25.6M194 7.5V32.5M198 -0.0V40.0M202 6.1V33.9M206 15.4V24.6M210 5.5V34.5M214 2.7V37.3M218 7.6V32.4M222 16.9V23.1M226 15.1V24.9M230 9.3V30.7M234 7.6V32.4M238 12.0V28.0"/></svg>
+            </div>
+            <div class="fl-mat" style="--n:2">
+              <div class="fl-h"><span>Episodes</span><span class="fl-tag">sample</span></div>
+              <div class="fl-ths"><span><i></i><em>0:04</em></span><span><i></i><em>3:11</em></span><span><i></i><em>7:52</em></span><span><i></i><em>12:30</em></span></div>
+            </div>
+          </div>
+          <div class="fl-mid">
+            <div class="fl-h"><span>Shared timeline</span><span class="fl-tag">illustrative</span></div>
+            <div class="fl-cols"><div class="fl-col" style="--g:2;--i:0"><b class="fl-tk"></b><div class="fl-sl"><u></u></div></div><div class="fl-col" style="--g:2.5;--i:1"><b class="fl-tk"></b><div class="fl-sl"><u></u></div></div><div class="fl-col" style="--g:1.5;--i:2"><b class="fl-tk"></b><div class="fl-sl"><u></u></div></div><div class="fl-col" style="--g:3;--i:3"><b class="fl-tk"></b><div class="fl-sl"><u></u></div></div><div class="fl-col" style="--g:2;--i:4"><b class="fl-tk"></b><div class="fl-sl"><u></u></div></div><div class="fl-col" style="--g:1.5;--i:5"><b class="fl-tk"></b><div class="fl-sl"><u></u></div></div></div>
+            <p class="mono fl-cap">Slots are 1.5 to 3.0 s</p>
+          </div>
+          <div class="fl-strip">
+            <div class="fl-h"><span>Recap</span><span class="fl-tag">illustrative</span></div>
+            <div class="fl-track"><i class="fl-st" style="--g:2;--i:0"></i><i class="fl-st" style="--g:2.5;--i:1"></i><i class="fl-st" style="--g:1.5;--i:2"></i><i class="fl-st" style="--g:3;--i:3"></i><i class="fl-st" style="--g:2;--i:4"></i><i class="fl-st" style="--g:1.5;--i:5"></i><i class="fl-st" style="--g:2.5;--i:6"></i><span class="fl-sweep"><b class="fl-ph"></b></span></div>
+          </div>
+          <ul class="fl-outs"><li style="--i:0"><svg class="fl-br" viewBox="0 0 24 56" preserveAspectRatio="none"><path pathLength="1" d="M2 0V28H24M2 28V56"/></svg><span class="fl-out" style="--i:0">Premiere XML</span></li><li style="--i:1"><svg class="fl-br" viewBox="0 0 24 56" preserveAspectRatio="none"><path pathLength="1" d="M2 0V28H24M2 28V56"/></svg><span class="fl-out" style="--i:1">MP4<span class="fl-tag">when render is on</span></span></li><li style="--i:2"><svg class="fl-br" viewBox="0 0 24 56" preserveAspectRatio="none"><path pathLength="1" d="M2 0V28H24"/></svg><span class="fl-out" style="--i:2">Grading page</span></li></ul>
+        </div>
+        <p class="mono fl-meta">Illustrative. Stage order and rules come from the app.</p>
+        <p class="sr-only">Script sentences, a voice-over and episode frames merge into one timeline of slots, then one recap. The recap becomes a Premiere XML, an MP4 when render is on, and a grading page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="features" aria-labelledby="features-title" data-reveal>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">FEATURES</p>
+        <h2 id="features-title">What the app does for each slot</h2>
+        <p>Six things you see in every run.</p>
+      </div>
+      <ul class="feat-grid">
+        <li class="feat" data-reveal style="--d:0ms"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h4M13 12h4M7 15.5h10"/></svg><h3>Subtitles from your script</h3><p>Whisper words aligned to your Word script. Script spelling wins.</p></li>
+        <li class="feat" data-reveal style="--d:60ms"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9 7v10M15 7v10M19 10v4"/><path d="M12 3v18" stroke-dasharray="2 2"/></svg><h3>Cuts at the voice-over pauses</h3><p>Slots are 1.5 to 3.0 seconds, cut at quiet gaps.</p></li>
+        <li class="feat" data-reveal style="--d:120ms"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 12h4M17 12h4"/></svg><h3>Clips from your own episodes</h3><p>Shots and contact sheets are made from each episode file.</p></li>
+        <li class="feat" data-reveal style="--d:180ms"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M14 17l2.5 2.5L21 14.5"/></svg><h3>Review in grids of 20</h3><p>The AI flags weak slots and re-picks them, up to 3 rounds.</p></li>
+        <li class="feat" data-reveal style="--d:240ms"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h3>Premiere XML that links back</h3><p>Points to your original episode files and voice-over.</p></li>
+        <li class="feat" data-reveal style="--d:300ms"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9.5 20V5M15 20v-7M20 20V8"/></svg><h3>Grading page</h3><p>40 sample slots, each graded 1 to 5.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="stages" aria-labelledby="stages-title" data-reveal>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The run</p>
+        <h2 id="stages-title">Thirteen stages. You see every one.</h2>
+        <p>Hover or focus a stage to see what it does.</p>
+      </div>
+      <div class="stages-grid">
+        <div>
+          <div class="stage-tools">
+            <div class="legend" role="group" aria-label="Filter stages by role">
+              <button class="rchip" type="button" data-role="Code" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Code</button>
+              <button class="rchip" type="button" data-role="Vision" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Vision</button>
+              <button class="rchip" type="button" data-role="Reasoning" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Reasoning</button>
+            </div>
+            <button class="play" id="play-btn" type="button"><svg class="g" id="play-ico" viewBox="0 0 16 16" aria-hidden="true"></svg><span id="play-label">Pause</span></button>
+          </div>
+          <div class="stage-lst">
+          <span class="rail" aria-hidden="true"><span class="rail-fill"></span></span>
+          <ul class="stage-list" id="stage-list" title="Arrow keys to step">
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="1" data-role="Code" data-what="Turns the voice-over into timed text."><span class="idx mono">01</span><span class="name">Transcribe the voice-over</span><span class="role role-code">Code</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="2" data-role="Code" data-what="Splits the narration into one slot per sentence."><span class="idx mono">02</span><span class="name">Cut the voice-over into slots</span><span class="role role-code">Code</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="3" data-role="Code" data-what="Keeps a memory note for each episode."><span class="idx mono">03</span><span class="name">Memorise episode 1 to N</span><span class="role role-code">Code</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="4" data-role="Vision" data-what="Writes a short description for each scene."><span class="idx mono">04</span><span class="name">Describe the footage</span><span class="role role-vision">Vision</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="5" data-role="Reasoning" data-what="Works out where each scene sits in the story."><span class="idx mono">05</span><span class="name">Map the story</span><span class="role role-reasoning">Reasoning</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="6" data-role="Reasoning" data-what="Joins neighbouring scenes that belong together."><span class="idx mono">06</span><span class="name">Merge scenes</span><span class="role role-reasoning">Reasoning</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="7" data-role="Code" data-what="Chooses one clip for every slot."><span class="idx mono">07</span><span class="name">Pick clips for every slot</span><span class="role role-code">Code</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="8" data-role="Vision" data-what="Checks each picked clip against its slot."><span class="idx mono">08</span><span class="name">Review every slot</span><span class="role role-vision">Vision</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="9" data-role="Reasoning" data-what="Chooses a new clip for every weak slot."><span class="idx mono">09</span><span class="name">Re-pick weak slots</span><span class="role role-reasoning">Reasoning</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="10" data-role="Vision" data-what="Checks the new clips against their slots."><span class="idx mono">10</span><span class="name">Review the re-picks</span><span class="role role-vision">Vision</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="11" data-role="Vision" data-what="Checks the chosen frames for each clip."><span class="idx mono">11</span><span class="name">Frame check</span><span class="role role-vision">Vision</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="12" data-role="Code" data-what="Writes the Premiere XML and renders the MP4."><span class="idx mono">12</span><span class="name">Export XML and MP4</span><span class="role role-code">Code</span></button></li>
+            <li><button class="stage-btn" type="button" aria-pressed="false" data-n="13" data-role="Code" data-what="Builds the grading page for the finished recap."><span class="idx mono">13</span><span class="name">Build the grading page</span><span class="role role-code">Code</span></button></li>
+          </ul>
+          </div>
+          <div class="progress-wrap">
+            <p class="mono progress-caption" id="progress-label">Stage 08 of 13</p>
+            <div class="progress" id="progress" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <aside class="preview">
+          <div class="panel">
+            <div class="panel-body" id="panel-body">
+              <div class="panel-head">
+                <span class="mono panel-idx" id="panel-idx">Stage 08 of 13</span>
+                <span class="role role-vision" id="panel-role">Vision</span>
+              </div>
+              <h3 id="panel-title">Review every slot</h3>
+              <p class="what" id="panel-what"></p>
+
+              <div class="stage-mock">
+                <!-- 01 Transcribe the voice-over -->
+                <div class="m" data-n="1" hidden>
+                  <div class="wave"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:45%"></i><i style="--h:65%"></i><i style="--h:30%"></i></div>
+                  <div class="words"><i style="--w:1.2"></i><i style="--w:0.8"></i><i style="--w:1.5"></i><i style="--w:1"></i><i style="--w:0.9"></i><i style="--w:1.3"></i></div>
+                </div>
+                <!-- 02 Cut the voice-over into slots -->
+                <div class="m" data-n="2" hidden>
+                  <div class="wave"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:45%"></i><i style="--h:65%"></i><i style="--h:30%"></i><span class="split" style="left:25%"></span><span class="split" style="left:50%"></span><span class="split" style="left:75%"></span></div>
+                </div>
+                <!-- 03 Memorise episode 1 to N -->
+                <div class="m" data-n="3" hidden>
+                  <div class="frames">
+                    <div class="tcell"><i class="frame"></i><span class="mono">00:04</span></div>
+                    <div class="tcell"><i class="frame"></i><span class="mono">03:11</span></div>
+                    <div class="tcell"><i class="frame"></i><span class="mono">07:52</span></div>
+                    <div class="tcell"><i class="frame"></i><span class="mono">12:30</span></div>
+                    <div class="tcell"><i class="frame"></i><span class="mono">16:08</span></div>
+                    <div class="tcell"><i class="frame"></i><span class="mono">21:45</span></div>
+                  </div>
+                </div>
+                <!-- 04 Describe the footage -->
+                <div class="m" data-n="4" hidden>
+                  <div class="grid43">
+                    <span class="cell"><span class="tag">Wide</span></span><span class="cell"><span class="tag">Close</span></span><span class="cell"><span class="tag">Pan</span></span><span class="cell"><span class="tag">Night</span></span>
+                    <span class="cell"><span class="tag">Hall</span></span><span class="cell"><span class="tag">Cut</span></span><span class="cell"><span class="tag">Wide</span></span><span class="cell"><span class="tag">Close</span></span>
+                    <span class="cell"><span class="tag">Pan</span></span><span class="cell"><span class="tag">Night</span></span><span class="cell"><span class="tag">Cut</span></span><span class="cell"><span class="tag">Hall</span></span>
+                  </div>
+                </div>
+                <!-- 05 Map the story -->
+                <div class="m" data-n="5" hidden>
+                  <div class="chain"><svg class="beat" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1H100" pathLength="1"/></svg><span class="node on"></span><span class="link"></span><span class="node on"></span><span class="link"></span><span class="node"></span><span class="link"></span><span class="node"></span><span class="link"></span><span class="node"></span></div>
+                </div>
+                <!-- 06 Merge scenes -->
+                <div class="m" data-n="6" hidden>
+                  <div class="mrow"><i class="mb"></i><i class="mb"></i></div>
+                  <svg class="g" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+                  <div class="mrow"><i class="mb merged"></i></div>
+                </div>
+                <!-- 07 Pick clips for every slot -->
+                <div class="m" data-n="7" hidden>
+                  <div class="slots">
+                    <div class="slot"><span class="clip" style="--l:8%;--w:34%"></span></div>
+                    <div class="slot"><span class="clip" style="--l:46%;--w:26%"></span></div>
+                    <div class="slot"><span class="clip" style="--l:20%;--w:44%"></span></div>
+                  </div>
+                </div>
+                <!-- 08 Review every slot -->
+                <div class="m" data-n="8" hidden>
+                  <ul class="ck4">
+                    <li><span class="mono">Slot 01</span><span class="st"><svg class="g" aria-hidden="true"><use href="#i-check"/></svg>Fine</span></li>
+                    <li><span class="mono">Slot 02</span><span class="st"><svg class="g" aria-hidden="true"><use href="#i-check"/></svg>Fine</span></li>
+                    <li><span class="mono">Slot 03</span><span class="st"><svg class="g" aria-hidden="true"><use href="#i-check"/></svg>Fine</span></li>
+                    <li><span class="mono">Slot 04</span><span class="st warn"><svg class="g" aria-hidden="true"><use href="#i-idle"/></svg>Weak</span></li>
+                  </ul>
+                </div>
+                <!-- 09 Re-pick weak slots -->
+                <div class="m" data-n="9" hidden>
+                  <div class="swap">
+                    <div class="sl bad"><span>slot 04</span><span>Weak</span></div>
+                    <svg class="g" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                    <div class="sl good"><span>slot 04</span><span>New clip</span></div>
+                  </div>
+                </div>
+                <!-- 10 Review the re-picks -->
+                <div class="m" data-n="10" hidden>
+                  <div class="pair">
+                    <div class="pr bad"><span class="mono">Before</span><span class="st"><svg class="g" aria-hidden="true"><use href="#i-cross"/></svg>Weak</span></div>
+                    <div class="pr"><span class="mono">After</span><span class="st"><svg class="g" aria-hidden="true"><use href="#i-check"/></svg>Fine</span></div>
+                  </div>
+                </div>
+                <!-- 11 Frame check -->
+                <div class="m" data-n="11" hidden>
+                  <div class="frame-big"><span class="ch h"></span><span class="ch v"></span><span class="pill"><svg class="g" aria-hidden="true"><use href="#i-check"/></svg>Frame OK</span></div>
+                </div>
+                <!-- 12 Export XML and MP4 -->
+                <div class="m" data-n="12" hidden>
+                  <div class="fps"><span class="fp">Premiere XML</span><span class="fp">MP4</span></div>
+                  <div class="tl"><i style="--w:1.4"></i><i style="--w:1"></i><i style="--w:1.8"></i><i style="--w:0.9"></i><i style="--w:1.3"></i></div>
+                </div>
+                <!-- 13 Build the grading page -->
+                <div class="m" data-n="13" hidden>
+                  <div class="sheet">
+                    <div class="gr"><span>Shot 01</span><span class="gbar"><i style="--v:0.7"></i></span><span>+0.4</span></div>
+                    <div class="gr"><span>Shot 02</span><span class="gbar"><i style="--v:0.5"></i></span><span>-0.1</span></div>
+                    <div class="gr"><span>Shot 03</span><span class="gbar"><i style="--v:0.8"></i></span><span>+0.6</span></div>
+                    <div class="gr"><span>Shot 04</span><span class="gbar"><i style="--v:0.4"></i></span><span>-0.3</span></div>
+                    <div class="gr"><span>Shot 05</span><span class="gbar"><i style="--v:0.6"></i></span><span>+0.2</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="setup" aria-labelledby="features-title-setup" data-reveal>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Setup</p>
+        <h2 id="features-title-setup">Choose where it runs, then check your PC.</h2>
+        <p>Pick a mode and test the PC before a run.</p>
+      </div>
+      <div class="bento">
+
+        <article class="card c-route" data-reveal style="--d:60ms">
+          <h3>Hybrid AI routing.</h3>
+          <p>Pick where the model steps run.</p>
+          <div class="seg" role="group" aria-label="AI mode">
+            <button class="seg-pill" type="button" aria-pressed="false" data-map="0">Full local</button>
+            <button class="seg-pill" type="button" aria-pressed="true" data-map="1">Semi-local</button>
+            <button class="seg-pill" type="button" aria-pressed="false" data-map="2">Full API</button>
+          </div>
+          <p class="mono route-note">code: always local</p>
+          <ul class="route-map" aria-label="Where each stage runs">
+            <li class="rm-row"><span class="rm-name">Code</span><span class="rm-dot" aria-hidden="true"></span><span class="rm-word">Local</span></li>
+            <li class="rm-row"><span class="rm-name">Vision</span><span class="rm-dot" aria-hidden="true"></span><span class="rm-word">Local</span></li>
+            <li class="rm-row"><span class="rm-name">Reasoning</span><span class="rm-dot" aria-hidden="true"></span><span class="rm-word">Cloud</span></li>
+          </ul>
+        </article>
+
+        <article class="card c-check" data-reveal style="--d:120ms">
+          <h3>One-click PC check.</h3>
+          <p>Checks what a run needs before you start.</p>
+          <ul class="checks" id="checks">
+            <li class="check-row" data-state="idle" data-row="gpu"><span class="ck-name">GPU</span><span class="ck-status"><svg class="g g-idle" aria-hidden="true"><use href="#i-idle"/></svg><svg class="g g-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="g g-checking" aria-hidden="true"><circle cx="4" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="12" cy="8" r="1.4"/></svg><span class="word">Idle</span></span></li>
+            <li class="check-row" data-state="idle" data-row="ffmpeg"><span class="ck-name">FFmpeg</span><span class="ck-status"><svg class="g g-idle" aria-hidden="true"><use href="#i-idle"/></svg><svg class="g g-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="g g-checking" aria-hidden="true"><circle cx="4" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="12" cy="8" r="1.4"/></svg><span class="word">Idle</span></span></li>
+            <li class="check-row" data-state="idle" data-row="speech"><span class="ck-name">Speech model</span><span class="ck-status"><svg class="g g-idle" aria-hidden="true"><use href="#i-idle"/></svg><svg class="g g-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="g g-checking" aria-hidden="true"><circle cx="4" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="12" cy="8" r="1.4"/></svg><span class="word">Idle</span></span></li>
+            <li class="check-row" data-state="idle" data-row="vision"><span class="ck-name">Vision model</span><span class="ck-status"><svg class="g g-idle" aria-hidden="true"><use href="#i-idle"/></svg><svg class="g g-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="g g-checking" aria-hidden="true"><circle cx="4" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="12" cy="8" r="1.4"/></svg><span class="word">Idle</span></span></li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn btn-primary" type="button" id="check-btn"><span class="face"><span class="label">Run check</span></span></button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="themes" aria-labelledby="themes-title" data-reveal>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Paper and Ink</p>
+        <h2 id="themes-title">Ink at night, paper by day.</h2>
+        <p>Drag to compare the two themes.</p>
+      </div>
+      <div class="compare" id="compare" role="slider" tabindex="0" aria-label="Ink and Paper comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent">
+        <img class="cmp-dark" src="assets/img/05-project-filled-dark.webp" width="1280" height="800" alt="Project page in the Ink dark theme with episodes, voice-over and script added." draggable="false">
+        <img class="cmp-light" src="assets/img/05-project-filled-light.webp" width="1280" height="800" alt="Project page in the Paper light theme with episodes, voice-over and script added." draggable="false">
+        <span class="cmp-label l">Ink</span>
+        <span class="cmp-label r">Paper</span>
+        <span class="cmp-handle" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="download" aria-labelledby="download-title" data-reveal>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Download</p>
+        <h2 id="download-title">Get the Windows build.</h2>
+        <p>Beta build for Windows.</p>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <p class="os-line"><svg class="g" aria-hidden="true"><use href="#i-check"/></svg><span>Windows 10/11, 64-bit</span></p>
+          <p class="mono dl-meta">v1.9.50 - 250.7 MiB</p>
+          <div>
+            <button class="btn btn-primary" type="button" disabled><span class="face"><span class="label">Release build coming soon</span></span></button>
+          </div>
+          <details class="disclose" id="checksum">
+            <summary>Verify checksum (SHA-256)</summary>
+            <div class="hash-row">
+              <code class="hash mono" id="hash">867b236583ce84ce18016c02cd973c3d3efc0f4bf1dbedbbd30932917f85769e</code>
+              <div class="copy-row">
+                <button class="btn btn-soft" type="button" id="copy-btn"><span class="face"><span class="label">Copy</span></span></button>
+                <span class="copied" id="copied" aria-live="polite"></span>
+              </div>
+            </div>
+          </details>
+          <p class="note"><svg class="g" aria-hidden="true"><use href="#i-warn"/></svg><span>Windows may warn that the installer is unsigned. Choose More info, then Run anyway.</span></p>
+        </div>
+
+        <div id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title" class="sr-only">Requirements and questions</h2>
+          <div class="faq-group">
+            <h3>Requirements</h3>
+            <details class="qa" open>
+              <summary>What you need</summary>
+              <p>Windows 10/11, 64-bit. A GPU for Local and Semi-local, not for Online.</p>
+            </details>
+            <details class="qa">
+              <summary>Where your files go</summary>
+              <p>They stay on your PC, except steps you send to a cloud model.</p>
+            </details>
+          </div>
+          <div class="faq-group">
+            <h3>FAQ</h3>
+            <details class="qa">
+              <summary>Does it cost money?</summary>
+              <p>Online uses your own API credits, with a budget cap you set.</p>
+            </details>
+            <details class="qa">
+              <summary>Is it finished?</summary>
+              <p>No, it is beta. Check every result before you use it.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <p>Anime Recap Maker - beta v1.9.50</p>
+      <p class="mono">Windows 10/11 - 64-bit</p>
+    </div>
+    <nav aria-label="Footer">
+      <span aria-disabled="true">Release notes</span>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
