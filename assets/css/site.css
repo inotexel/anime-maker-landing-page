@@ -24,8 +24,8 @@ html[data-theme="light"] {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; scroll-behavior: smooth; }
-body {
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; scroll-behavior: smooth; overflow-x: clip; }
+body { overflow-x: clip;
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
@@ -496,3 +496,5 @@ html[data-theme="light"] .bg-b2 { --a: 4%; }
   html.js [data-reveal] { opacity: 1; transform: none; }
   .g-checking circle { opacity: 1; }
 }
+
+a.btn { text-decoration: none; }
